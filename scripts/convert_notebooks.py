@@ -11,9 +11,11 @@ import concurrent.futures, traceback, re
 from dataclasses import dataclass, asdict
 from typing import Any, Optional
 
-if __name__ == "__main__":
+# Worker processes started by Python 3.14's default "forkserver" run this file
+# as "__mp_main__", so try the local import first instead of checking __name__.
+try:
     from progress_bar import ProgressBar
-else:
+except ImportError:
     from scripts.progress_bar import ProgressBar
 
 
